@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container">
+
+    <h2>Conversation</h2>
+
+    <div class="message-initial">
+        <h3>{{ message.objet }}</h3>
+
+        <p>
+            <strong>Entreprise :</strong>
+            {{ message.entreprise.username }}
+        </p>
+
+        <p>{{ message.contenu }}</p>
+
+        <small>
+            {{ message.date_envoi|date:"d/m/Y à H:i" }}
+        </small>
+    </div>
+
+    <hr>
+
+    <h3>Historique des réponses</h3>
+
+    {% for reponse in reponses %}
+
+        <div class="reponse">
+
+            <strong>
+                {{ reponse.expediteur.username }}
+            </strong>
+
+            <p>{{ reponse.contenu }}</p>
+
+            <small>
+                {{ reponse.date_envoi|date:"d/m/Y à H:i" }}
+            </small>
+
+        </div>
+
+    {% empty %}
+
+        <p>Aucune réponse pour le moment.</p>
+
+    {% endfor %}
+
+    <hr>
+
+    <h3>Écrire une réponse</h3>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <textarea
+            name="contenu"
+            rows="5"
+            placeholder="Écrivez votre réponse..."
+            required
+        ></textarea>
+
+        <br><br>
+
+        <button type="submit">
+            Envoyer la réponse
+        </button>
+
+    </form>
+
+</div>
+
+<style>
+.container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.message-initial,
+.reponse {
+    background: #f4f7fb;
+    padding: 18px;
+    margin: 15px 0;
+    border-radius: 10px;
+}
+
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+button {
+    background: #1769aa;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+</style>
+
+{% endblock %}

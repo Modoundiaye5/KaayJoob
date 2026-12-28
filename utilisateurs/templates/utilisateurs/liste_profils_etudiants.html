@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+{% load profil_tags %}
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profils étudiants | KaayJoob</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f3f7fb;
+            color: #102a43;
+        }
+
+        header {
+            background: linear-gradient(120deg, #102a43, #1769aa);
+            color: white;
+            padding: 30px 7%;
+        }
+
+        header h1 {
+            font-size: 30px;
+            color: #ff9f43;
+        }
+
+        header p {
+            margin-top: 8px;
+            color: #dbeafe;
+        }
+
+        main {
+            width: 90%;
+            max-width: 1200px;
+            margin: 40px auto;
+        }
+
+        .titre-section {
+            margin-bottom: 25px;
+        }
+
+        .titre-section h2 {
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .titre-section p {
+            color: #64748b;
+        }
+
+        .form-recherche {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 15px;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .form-recherche input,
+        .form-recherche select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #dbe3ec;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .form-recherche input:focus,
+        .form-recherche select:focus {
+            border-color: #1769aa;
+            box-shadow: 0 0 0 3px rgba(23,105,170,0.10);
+        }
+
+        .form-recherche button,
+        .form-recherche a {
+            padding: 13px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .form-recherche button {
+            background: #1769aa;
+            color: white;
+            border: none;
+        }
+
+        .form-recherche a {
+            background: #ff9f43;
+            color: #102a43;
+        }
+
+        .resultats {
+            margin-bottom: 20px;
+            color: #64748b;
+            font-weight: 600;
+        }
+
+        .profils {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 9px;
+}
+
+.tag {
+    display: inline-block;
+    background: #eaf3fb;
+    color: #1769aa;
+    border: 1px solid #cfe3f5;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.tag-langue {
+    background: #fff1e3;
+    color: #b96516;
+    border-color: #ffdbb5;
+}
+
+        .carte {
+            background: white;
+            padding: 27px;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+            transition: 0.3s;
+        }
+
+        .carte:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.10);
+        }
+
+        .avatar {
+            width: 85px;
+            height: 85px;
+            background: linear-gradient(135deg, #1769aa, #102a43);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 30px;
+            font-weight: bold;
+            margin-bottom: 18px;
+            object-fit: cover;
+            border: 3px solid #ff9f43;
+        }
+
+        .carte h3 {
+            font-size: 21px;
+            margin-bottom: 9px;
+        }
+
+        .formation {
+            color: #1769aa;
+            font-weight: bold;
+            margin-bottom: 17px;
+        }
+
+        .niveau {
+            display: inline-block;
+            background: #eaf3fb;
+            color: #1769aa;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .information {
+            margin: 10px 0;
+            color: #475569;
+            line-height: 1.6;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .information strong {
+            color: #102a43;
+        }
+
+        .non-renseigne {
+            color: #94a3b8;
+            font-style: italic;
+        }
+
+        .bouton {
+            display: inline-block;
+            margin-top: 18px;
+            background: #ff9f43;
+            color: #102a43;
+            padding: 12px 19px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .bouton:hover {
+            background: #f28c28;
+            transform: translateY(-2px);
+        }
+
+        .vide {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            color: #64748b;
+        }
+
+        .vide h3 {
+            color: #102a43;
+            margin-bottom: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+            margin-top: 50px;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                padding: 25px 5%;
+            }
+
+            main {
+                width: 92%;
+                margin-top: 25px;
+            }
+
+            .titre-section h2 {
+                font-size: 23px;
+            }
+
+            .carte {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>KaayJoob</h1>
+    <p>Découvrez les talents et les compétences des étudiants.</p>
+</header>
+
+<main>
+
+    <div class="titre-section">
+        <h2>Profils des étudiants</h2>
+        <p>Recherchez les talents et trouvez les compétences adaptées à vos besoins.</p>
+    </div>
+
+    <form method="GET" class="form-recherche" id="formRecherche">
+
+        <input
+            type="text"
+            name="recherche"
+            id="recherche"
+            placeholder="Rechercher par prénom ou nom..."
+            value="{{ recherche }}"
+        >
+
+        <select name="formation" id="formation">
+            <option value="">Toutes les formations</option>
+            {% for f in formations %}
+                <option
+                    value="{{ f }}"
+                    {% if formation_selectionnee == f %}selected{% endif %}
+                >
+                    {{ f }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <select name="niveau" id="niveau">
+            <option value="">Tous les niveaux</option>
+            {% for n in niveaux %}
+                <option
+                    value="{{ n }}"
+                    {% if niveau_selectionne == n %}selected{% endif %}
+                >
+                    {{ n }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <input
+            type="text"
+            name="competence"
+            id="competence"
+            placeholder="Ex : Informatique"
+            value="{{ competence_selectionnee }}"
+        >
+
+        <button type="submit">Rechercher</button>
+
+        <a href="{% url 'liste_profils_etudiants' %}">
+            Réinitialiser
+        </a>
+
+    </form>
+
+    <p class="resultats">
+        {{ profils|length }} profil(s) trouvé(s)
+    </p>
+
+    {% if profils %}
+
+        <div class="profils">
+
+            {% for profil in profils %}
+
+                <div class="carte">
+
+                    <!-- Photo de profil -->
+                    {% if profil.photo %}
+                        <img
+                            src="{{ profil.photo.url }}"
+                            alt="Photo de {{ profil.prenom }}"
+                            class="avatar"
+                        >
+                    {% else %}
+                        <div class="avatar">
+                            {{ profil.prenom|first|upper }}
+                        </div>
+                    {% endif %}
+
+                    <h3>
+                        {{ profil.prenom }} {{ profil.nom }}
+                    </h3>
+
+                    <p class="formation">
+                        {{ profil.formation|default:"Formation non renseignée" }}
+                    </p>
+
+                    <span class="niveau">
+                        {{ profil.niveau_etude|default:"Niveau non renseigné" }}
+                    </span>
+
+                    <!-- Compétences -->
+        <!-- Compétences -->
+                    <div class="information">
+                        <strong>Compétences :</strong>
+
+                        {% if profil.competences %}
+                            <div class="tags">
+                                {% for competence in profil.competences|split_tags %}
+                                    <span class="tag">{{ competence }}</span>
+                                {% endfor %}
+                            </div>
+                        {% else %}
+                            <p class="non-renseigne">Non renseignées</p>
+                        {% endif %}
+                    </div>
+
+                    <!-- Langues -->
+                    <div class="information">
+                        <strong>Langues :</strong>
+
+                        {% if profil.langues %}
+                            <div class="tags">
+                                {% for langue in profil.langues|split_tags %}
+                                    <span class="tag tag-langue">{{ langue }}</span>
+                                {% endfor %}
+                            </div>
+                        {% else %}
+                            <p class="non-renseigne">Non renseignées</p>
+                        {% endif %}
+                    </div>
+
+                    <!-- Bouton voir le profil -->
+                    <a
+                        href="{% url 'detail_profil_etudiant' profil.id %}"
+                        class="bouton"
+                    >
+                        Voir le profil
+                    </a>
+
+                </div>
+
+         {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="vide">
+            <h3>Aucun résultat trouvé</h3>
+            <p>
+                Aucun profil ne correspond à votre recherche.
+                Essayez d'autres critères.
+            </p>
+        </div>
+
+    {% endif %}
+
+   
+</main>
+
+<footer>
+    ©️ 2026 KaayJoob - Tous droits réservés.
+</footer>
+
+<script>
+    const recherche = document.getElementById("recherche");
+    const form = document.getElementById("formRecherche");
+
+    let temporisateur;
+
+    recherche.addEventListener("input", function () {
+        clearTimeout(temporisateur);
+
+        temporisateur = setTimeout(function () {
+            form.requestSubmit();
+        }, 700);
+    });
+</script>
+
+</body>
+</html>

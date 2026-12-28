@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container">
+
+    <h2>Mes conversations</h2>
+
+    <p>
+        Retrouvez ici les échanges avec les étudiants.
+    </p>
+
+    {% for message in messages_envoyes %}
+
+        <div class="conversation-card">
+
+            <h3>{{ message.objet|default:"Conversation" }}</h3>
+
+            <p>
+                <strong>Étudiant :</strong>
+                {{ message.etudiant.username }}
+            </p>
+
+            <p>{{ message.contenu }}</p>
+
+            <small>
+                Envoyé le :
+                {{ message.date_envoi|date:"d/m/Y à H:i" }}
+            </small>
+
+            <p>
+                <strong>
+                    {{ message.reponses.count }} réponse(s)
+                </strong>
+            </p>
+
+            <a href="{% url 'conversation_message' message.id %}"
+               class="btn-conversation">
+                Ouvrir la conversation
+            </a>
+
+        </div>
+
+    {% empty %}
+
+        <p>Aucune conversation pour le moment.</p>
+
+    {% endfor %}
+
+</div>
+
+<style>
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.conversation-card {
+    background: #f4f7fb;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+}
+
+.btn-conversation {
+    display: inline-block;
+    background: #1769aa;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 7px;
+    text-decoration: none;
+    margin-top: 10px;
+}
+
+.btn-conversation:hover {
+    background: #102a43;
+}
+</style>
+
+{% endblock %}

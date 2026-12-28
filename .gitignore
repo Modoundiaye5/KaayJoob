@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Environnement virtuel
+venv/
+env/
+.venv/
+
+# Django
+*.log
+staticfiles/
+media/
+
+# Bases de données privées
+db.sqlite3
+*.sqlite3
+*.sqlite3.txt
+
+# Variables secrètes
+.env
+.env.*
+!.env.example
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+
+# Sauvegardes de la base KaayJoob
+kaayjoob_data.json
+kaayjoob_data_sauvegarde.json

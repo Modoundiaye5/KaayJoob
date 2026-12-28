@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mon profil professionnel | KaayJoob</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f1f5f9;
+            color: #102a43;
+        }
+
+        header {
+            background: #102a43;
+            color: white;
+            padding: 25px 7%;
+            text-align: center;
+        }
+
+        header h1 {
+            margin-bottom: 8px;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .intro {
+            background: linear-gradient(120deg, #1769aa, #318ce7);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .form-section {
+            background: white;
+            padding: 28px;
+            border-radius: 12px;
+            margin-bottom: 22px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .form-section h2 {
+            color: #1769aa;
+            font-size: 21px;
+            margin-bottom: 22px;
+            border-bottom: 2px solid #ff9f43;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 15px;
+            font-family: inherit;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #1769aa;
+            box-shadow: 0 0 0 2px rgba(23,105,170,0.12);
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        input[type="file"] {
+            background: #f8fafc;
+        }
+
+        .photo-container {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .photo-preview {
+            width: 125px;
+            height: 125px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #1769aa;
+            background: #eaf3fb;
+        }
+
+        .photo-description {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .file-info {
+            font-size: 13px;
+            color: #64748b;
+            margin-top: 7px;
+        }
+
+        .document-actuel {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: #f0f7ff;
+            border: 1px solid #d5e7f7;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .document-icon {
+            font-size: 30px;
+        }
+
+        .document-actuel p {
+            font-size: 12px;
+            color: #64748b;
+            margin: 5px 0;
+        }
+
+        .document-actuel a {
+            color: #1769aa;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .statut-document {
+            margin-left: auto;
+            color: #16834a;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        button, .back-button {
+            padding: 13px 22px;
+            border: none;
+            border-radius: 7px;
+            font-weight: bold;
+            font-size: 15px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        button {
+            background: #ff9f43;
+            color: #102a43;
+        }
+
+        button:hover {
+            background: #f28b22;
+        }
+
+        .back-button {
+            background: #102a43;
+            color: white;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                padding: 12px;
+            }
+
+            .form-section {
+                padding: 20px;
+            }
+
+            .photo-container {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Mon profil professionnel</h1>
+    <p>Construisez votre identité professionnelle avec KaayJoob</p>
+</header>
+
+<div class="container">
+
+    <div class="intro">
+        <h2>Complétez votre profil</h2>
+        <p>
+            Ajoutez vos informations, vos compétences et vos documents
+            pour présenter votre parcours aux entreprises.
+        </p>
+    </div>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        <!-- 1. PHOTO DE PROFIL -->
+
+        <div class="form-section">
+
+            <h2>1. Ma photo de profil</h2>
+
+            <div class="photo-container">
+
+                {% if profil.photo %}
+                    <img
+                        src="{{ profil.photo.url }}"
+                        id="apercuPhoto"
+                        class="photo-preview"
+                        alt="Ma photo de profil"
+                    >
+                {% else %}
+                    <img
+                        src=""
+                        id="apercuPhoto"
+                        class="photo-preview"
+                        alt="Aperçu de la photo"
+                        style="display:none;"
+                    >
+
+                    <div
+                        id="avatarVide"
+                        class="photo-preview"
+                        style="display:flex; align-items:center;
+                        justify-content:center; font-size:45px;
+                        color:#1769aa;"
+                    >
+                        👤
+                    </div>
+                {% endif %}
+
+                <div class="photo-description">
+                    <strong>Présentez-vous aux entreprises.</strong>
+                    <p>
+                        Choisissez une photo claire pour votre profil
+                        professionnel.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="form-group">
+                <label for="photo">Choisir ma photo</label>
+
+                <input
+                    type="file"
+                    name="photo"
+                    id="photo"
+                    accept="image/jpeg,image/png,image/webp"
+                >
+
+                <p class="file-info">
+                    Formats acceptés : JPG, PNG et WEBP.
+                </p>
+            </div>
+
+        </div>
+
+        <!-- 2. INFORMATIONS PERSONNELLES -->
+
+        <div class="form-section">
+
+            <h2>2. Informations personnelles</h2>
+
+            <div class="form-group">
+                <label>Prénom</label>
+                <input type="text" name="prenom"
+                       value="{{ profil.prenom }}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Nom</label>
+                <input type="text" name="nom"
+                       value="{{ profil.nom }}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Formation</label>
+                <input type="text" name="formation"
+                       value="{{ profil.formation }}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Niveau d'études</label>
+                <input type="text" name="niveau_etude"
+                       value="{{ profil.niveau_etude }}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Adresse</label>
+                <input type="text" name="adresse"
+                       value="{{ profil.adresse }}">
+            </div>
+
+            <div class="form-group">
+                <label>Biographie professionnelle</label>
+                <textarea name="biographie">{{ profil.biographie }}</textarea>
+            </div>
+
+        </div>
+
+        <!-- 3. DOCUMENTS PROFESSIONNELS -->
+
+        <div class="form-section">
+
+            <h2>3. Mes documents professionnels</h2>
+
+            <div class="form-group">
+
+                <label>Mon CV (PDF)</label>
+
+                <input type="file" name="cv" accept=".pdf">
+
+                {% if profil.cv %}
+                    <div class="document-actuel">
+                        <span class="document-icon">📄</span>
+
+                        <div>
+                            <strong>CV enregistré</strong>
+                            <p>{{ profil.cv.name }}</p>
+                            <a href="{{ profil.cv.url }}" target="_blank">
+                                Consulter mon CV
+                            </a>
+                        </div>
+
+                        <span class="statut-document">Enregistré</span>
+                    </div>
+                {% else %}
+                    <p>Aucun CV enregistré pour le moment.</p>
+                {% endif %}
+
+                <small>Déposez votre CV au format PDF.</small>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Ma lettre de motivation (PDF)</label>
+
+                <input
+                    type="file"
+                    name="lettre_motivation"
+                    accept=".pdf"
+                >
+
+                {% if profil.lettre_motivation %}
+                    <div class="document-actuel">
+                        <span class="document-icon">📄</span>
+
+                        <div>
+                            <strong>Lettre de motivation enregistrée</strong>
+                            <p>{{ profil.lettre_motivation.name }}</p>
+
+                            <a
+                                href="{{ profil.lettre_motivation.url }}"
+                                target="_blank"
+                            >
+                                Consulter ma lettre
+                            </a>
+                        </div>
+
+                        <span class="statut-document">Enregistré</span>
+                    </div>
+                {% else %}
+                    <p>Aucune lettre de motivation enregistrée.</p>
+                {% endif %}
+
+                <small>
+                    Vous pouvez remplacer votre document à tout moment.
+                </small>
+
+            </div>
+
+        </div>
+
+        <!-- 4. COMPETENCES ET EXPERIENCES -->
+
+        <div class="form-section">
+
+            <h2>4. Mes compétences et expériences</h2>
+
+            <div class="form-group">
+                <label>Compétences professionnelles</label>
+
+                <textarea
+                    name="competences"
+                    placeholder="Exemple : Informatique, gestion, communication..."
+                >{{ profil.competences }}</textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Expériences professionnelles</label>
+
+                <textarea
+                    name="experiences"
+                    placeholder="Décrivez vos stages et expériences..."
+                >{{ profil.experiences }}</textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Langues maîtrisées</label>
+
+                <textarea
+                    name="langues"
+                    placeholder="Exemple : Français, anglais, wolof..."
+                >{{ profil.langues }}</textarea>
+            </div>
+
+        </div>
+
+        <!-- 5. LIENS PROFESSIONNELS -->
+
+        <div class="form-section">
+
+            <h2>5. Mes liens professionnels</h2>
+
+            <div class="form-group">
+                <label>Profil LinkedIn</label>
+
+                <input
+                    type="url"
+                    name="linkedin"
+                    value="{{ profil.linkedin }}"
+                    placeholder="https://www.linkedin.com/in/..."
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Portfolio ou site personnel</label>
+
+                <input
+                    type="url"
+                    name="portfolio"
+                    value="{{ profil.portfolio }}"
+                    placeholder="https://www.monsite.com"
+                >
+            </div>
+
+        </div>
+
+        <div class="buttons">
+
+            <button type="submit">
+                Enregistrer mon profil
+            </button>
+
+            <a
+                href="{% url 'espace_etudiant' %}"
+                class="back-button"
+            >
+                Retour à mon espace
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+<footer>
+    © 2026 KaayJoob - Tous droits réservés.
+</footer>
+
+<script>
+    const champPhoto = document.getElementById("photo");
+    const apercuPhoto = document.getElementById("apercuPhoto");
+    const avatarVide = document.getElementById("avatarVide");
+
+    champPhoto.addEventListener("change", function () {
+
+        const fichier = this.files[0];
+
+        if (!fichier) {
+            return;
+        }
+
+        if (!fichier.type.startsWith("image/")) {
+            alert("Veuillez sélectionner une image.");
+            this.value = "";
+            return;
+        }
+
+        if (fichier.size > 5 * 1024 * 1024) {
+            alert("La photo ne doit pas dépasser 5 Mo.");
+            this.value = "";
+            return;
+        }
+
+        const lecteur = new FileReader();
+
+        lecteur.onload = function (evenement) {
+            apercuPhoto.src = evenement.target.result;
+            apercuPhoto.style.display = "block";
+
+            if (avatarVide) {
+                avatarVide.style.display = "none";
+            }
+        };
+
+        lecteur.readAsDataURL(fichier);
+    });
+</script>
+
+</body>
+</html>

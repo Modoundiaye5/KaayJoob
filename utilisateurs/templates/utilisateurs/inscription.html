@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Inscription | KaayJoob</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            min-height: 100vh;
+            background: #f1f5f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 15px;
+        }
+
+        .page {
+            width: 100%;
+            max-width: 1050px;
+            min-height: 650px;
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            background: white;
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(15, 23, 42, 0.12);
+        }
+
+        /* Partie présentation */
+        .presentation {
+            background: linear-gradient(145deg, #102a43, #1769aa);
+            color: white;
+            padding: 55px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .logo {
+            font-size: 31px;
+            font-weight: 800;
+            margin-bottom: 55px;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: #ff9f43;
+        }
+
+        .presentation h1 {
+            font-size: 35px;
+            line-height: 1.25;
+            margin-bottom: 20px;
+        }
+
+        .presentation p {
+            color: #dbeafe;
+            font-size: 15px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .avantage {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 18px 0;
+            color: #eff6ff;
+            font-size: 14px;
+        }
+
+        .check {
+            background: rgba(255,255,255,0.18);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+            color: #ff9f43;
+            font-weight: bold;
+        }
+
+        /* Formulaire */
+        .formulaire {
+            padding: 50px 55px;
+        }
+
+        .formulaire h2 {
+            color: #102a43;
+            font-size: 29px;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        form p {
+            margin-bottom: 17px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 8px;
+            color: #334155;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #dbe3ef;
+            border-radius: 9px;
+            font-size: 14px;
+            background: #f8fafc;
+            color: #1e293b;
+            transition: 0.2s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #ff9f43;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(255,159,67,0.12);
+        }
+
+        .helptext {
+            display: block;
+            color: #64748b;
+            font-size: 12px;
+            margin-top: 6px;
+            line-height: 1.5;
+        }
+
+        .erreurs {
+            display: block;
+            color: #dc2626;
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        .erreurs ul {
+            padding-left: 18px;
+        }
+
+        .erreurs li {
+            margin-top: 4px;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: #102a43;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 8px;
+        }
+
+        button:hover {
+            background: #ff9f43;
+            color: #102a43;
+            transform: translateY(-2px);
+            box-shadow: 0 7px 18px rgba(255,159,67,0.22);
+        }
+
+        .connexion {
+            text-align: center;
+            margin-top: 25px;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .connexion a {
+            color: #e98728;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .connexion a:hover {
+            text-decoration: underline;
+        }
+
+        .retour {
+            display: block;
+            text-align: center;
+            margin-top: 18px;
+            color: #64748b;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        .retour:hover {
+            color: #e98728;
+        }
+
+        /* Responsive */
+        @media (max-width: 800px) {
+            .page {
+                grid-template-columns: 1fr;
+                max-width: 550px;
+            }
+
+            .presentation {
+                padding: 30px;
+            }
+
+            .logo {
+                margin-bottom: 25px;
+            }
+
+            .presentation h1 {
+                font-size: 27px;
+            }
+
+            .formulaire {
+                padding: 35px 25px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            body {
+                padding: 10px;
+            }
+
+            .formulaire {
+                padding: 28px 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="page">
+
+    <!-- Présentation KaayJoob -->
+    <section class="presentation">
+
+        <div class="logo">
+            Kaay<span>Joob</span>
+        </div>
+
+        <h1>Construisez votre avenir professionnel.</h1>
+
+        <p>
+            Rejoignez KaayJoob et découvrez une plateforme
+            conçue pour faciliter la rencontre entre les candidats
+            et les entreprises.
+        </p>
+
+        <div class="avantage">
+            <span class="check">✓</span>
+            Découvrez des offres d'emploi
+        </div>
+
+        <div class="avantage">
+            <span class="check">✓</span>
+            Postulez facilement en ligne
+        </div>
+
+        <div class="avantage">
+            <span class="check">✓</span>
+            Suivez vos candidatures
+        </div>
+
+    </section>
+
+    <!-- Formulaire d'inscription -->
+    <section class="formulaire">
+
+        <h2>Créer un compte</h2>
+
+        <p class="description">
+            Remplissez les informations ci-dessous
+            pour rejoindre la communauté KaayJoob.
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="erreurs">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            {% for field in form %}
+                <p>
+                    {{ field.label_tag }}
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <span class="helptext">
+                            {{ field.help_text }}
+                        </span>
+                    {% endif %}
+
+                    <span class="erreurs">
+                        {{ field.errors }}
+                    </span>
+                </p>
+            {% endfor %}
+
+            <button type="submit">
+                Créer mon compte →
+            </button>
+
+        </form>
+
+        <div class="connexion">
+            Déjà inscrit ?
+            <a href="{% url 'connexion' %}">Se connecter</a>
+        </div>
+
+        <a href="{% url 'accueil' %}" class="retour">
+            ← Retour à l'accueil
+        </a>
+
+    </section>
+
+</div>
+
+</body>
+</html>

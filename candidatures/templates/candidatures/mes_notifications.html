@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mes notifications - JobConnect</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #1e293b;
+            margin-bottom: 25px;
+        }
+
+        .notification {
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            border-left: 5px solid #2563eb;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .notification.lue {
+            border-left-color: #94a3b8;
+            opacity: 0.8;
+        }
+
+        .notification h3 {
+            color: #1e293b;
+            margin-top: 0;
+        }
+
+        .notification p {
+            color: #475569;
+            line-height: 1.5;
+        }
+
+        .date {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .statut {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .non-lue {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .deja-lue {
+            background: #e2e8f0;
+            color: #475569;
+        }
+
+        .btn-lue {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .btn-lue:hover {
+            background: #1d4ed8;
+        }
+
+        .empty {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            color: #64748b;
+        }
+
+        .retour {
+            display: inline-block;
+            margin-top: 20px;
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .retour:hover {
+            text-decoration: underline;
+        }
+
+        .message {
+            background: #dcfce7;
+            color: #166534;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Mes notifications</h1>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    {% for notification in notifications %}
+
+        <div class="notification {% if notification.lu %}lue{% endif %}">
+
+            <h3>{{ notification.titre }}</h3>
+
+            <p>{{ notification.message }}</p>
+
+            <p class="date">
+                {{ notification.date_creation|date:"d/m/Y à H:i" }}
+            </p>
+
+            {% if notification.lu %}
+
+                <span class="statut deja-lue">
+                    Déjà lue
+                </span>
+
+            {% else %}
+
+                <span class="statut non-lue">
+                    Non lue
+                </span>
+
+                <form method="POST"
+                      action="{% url 'marquer_notification_lue' notification.id %}">
+
+                    {% csrf_token %}
+
+                    <button type="submit" class="btn-lue">
+                        Marquer comme lue
+                    </button>
+
+                </form>
+
+            {% endif %}
+
+        </div>
+
+    {% empty %}
+
+        <div class="empty">
+            Vous n'avez aucune notification pour le moment.
+        </div>
+
+    {% endfor %}
+
+    <a href="{% url 'accueil' %}" class="retour">
+        ← Retour à l'accueil
+    </a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Publier une offre | KaayJoob</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        :root {
+            --bleu: #102b46;
+            --bleu-clair: #1675c5;
+            --orange: #ff8c32;
+            --fond: #f4f7fb;
+            --gris: #718096;
+        }
+
+        body {
+            background: var(--fond);
+            color: #263445;
+            min-height: 100vh;
+        }
+
+        /* HEADER */
+
+        header {
+            background: linear-gradient(120deg, #102b46, #17466d);
+            padding: 19px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,.10);
+        }
+
+        .logo {
+            color: white;
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .logo span {
+            color: var(--orange);
+        }
+
+        .btn-retour {
+            background: var(--orange);
+            color: white;
+            padding: 11px 18px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .btn-retour:hover {
+            background: #ed741a;
+            transform: translateY(-2px);
+        }
+
+        /* CONTENU */
+
+        .container {
+            width: 92%;
+            max-width: 900px;
+            margin: 40px auto;
+        }
+
+        .introduction {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .petit-titre {
+            color: var(--orange);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .introduction h1 {
+            color: var(--bleu);
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .introduction p {
+            color: var(--gris);
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        /* CARTE */
+
+        .formulaire {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 6px 25px rgba(0,0,0,.06);
+            border: 1px solid #edf0f5;
+        }
+
+        .form-header {
+            border-bottom: 1px solid #edf0f5;
+            padding-bottom: 22px;
+            margin-bottom: 28px;
+        }
+
+        .form-header h2 {
+            color: var(--bleu);
+            font-size: 21px;
+            margin-bottom: 8px;
+        }
+
+        .form-header p {
+            color: var(--gris);
+            font-size: 13px;
+        }
+
+        /* GRILLE */
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .champ {
+            min-width: 0;
+        }
+
+        .champ-large {
+            grid-column: 1 / -1;
+        }
+
+        .champ label {
+            display: block;
+            color: var(--bleu);
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+        .obligatoire {
+            color: #dc3545;
+        }
+
+        /* INPUTS */
+
+        .form-control {
+            width: 100%;
+            padding: 14px 15px;
+            border: 1px solid #dce3ec;
+            border-radius: 8px;
+            outline: none;
+            background: #fff;
+            color: #263445;
+            font-size: 14px;
+            transition: .3s;
+        }
+
+        .form-control:focus {
+            border-color: var(--bleu-clair);
+            box-shadow: 0 0 0 3px rgba(22,117,197,.10);
+        }
+
+        textarea.form-control {
+            min-height: 170px;
+            resize: vertical;
+            line-height: 1.7;
+        }
+
+        select.form-control {
+            cursor: pointer;
+        }
+
+        .aide {
+            display: block;
+            color: var(--gris);
+            font-size: 12px;
+            margin-top: 7px;
+        }
+
+        /* ERREURS */
+
+        .erreurs {
+            color: #dc3545;
+            font-size: 12px;
+            margin-top: 7px;
+            list-style: none;
+        }
+
+        .erreurs li {
+            margin-bottom: 4px;
+        }
+
+        .erreur-globale {
+            background: #fde8e8;
+            color: #a52834;
+            padding: 13px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+
+        /* MESSAGES */
+
+        .message {
+            padding: 14px;
+            background: #d4edda;
+            color: #155724;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #198754;
+        }
+
+        /* BOUTON */
+
+        .btn-publier {
+            width: 100%;
+            padding: 16px;
+            margin-top: 28px;
+            border: none;
+            border-radius: 9px;
+            background: var(--orange);
+            color: white;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .btn-publier:hover {
+            background: #ed741a;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255,140,50,.20);
+        }
+
+        .conseil {
+            margin-top: 22px;
+            padding: 16px;
+            background: #edf5fd;
+            border-radius: 9px;
+            color: #42617e;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .retour-bas {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .retour-bas a {
+            color: var(--bleu-clair);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .retour-bas a:hover {
+            color: var(--orange);
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: var(--bleu);
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 55px;
+            font-size: 13px;
+        }
+
+        footer span {
+            color: var(--orange);
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 650px) {
+
+            header {
+                padding: 17px 5%;
+            }
+
+            .logo {
+                font-size: 22px;
+            }
+
+            .container {
+                width: 94%;
+                margin: 28px auto;
+            }
+
+            .introduction h1 {
+                font-size: 25px;
+            }
+
+            .formulaire {
+                padding: 23px 18px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .champ-large {
+                grid-column: auto;
+            }
+
+            .btn-retour {
+                font-size: 12px;
+                padding: 10px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <div class="logo">
+        Kaay<span>Joob</span>
+    </div>
+
+    <a href="{% url 'liste_offres' %}" class="btn-retour">
+        ← Retour aux offres
+    </a>
+
+</header>
+
+
+<main class="container">
+
+    <!-- INTRODUCTION -->
+
+    <section class="introduction">
+
+        <div class="petit-titre">
+            Espace entreprise
+        </div>
+
+        <h1>Publier une offre d'emploi</h1>
+
+        <p>
+            Trouvez les meilleurs talents et donnez-leur
+            l'opportunité de rejoindre votre entreprise.
+        </p>
+
+    </section>
+
+
+    <!-- FORMULAIRE -->
+
+    <section class="formulaire">
+
+        <div class="form-header">
+
+            <h2>📋 Informations sur le poste</h2>
+
+            <p>
+                Complétez les informations pour publier votre annonce.
+            </p>
+
+        </div>
+
+
+        <!-- MESSAGES DJANGO -->
+
+        {% if messages %}
+
+            {% for message in messages %}
+
+                <div class="message">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <!-- ERREURS GENERALES -->
+
+            {% if form.non_field_errors %}
+
+                <div class="erreur-globale">
+                    {{ form.non_field_errors }}
+                </div>
+
+            {% endif %}
+
+
+            <div class="form-grid">
+
+                <!-- TITRE -->
+
+                <div class="champ champ-large">
+
+                    <label for="{{ form.titre.id_for_label }}">
+                        Intitulé du poste
+                        <span class="obligatoire">*</span>
+                    </label>
+
+                    {{ form.titre }}
+
+                    {% if form.titre.errors %}
+                        <ul class="erreurs">
+                            {% for error in form.titre.errors %}
+                                <li>{{ error }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+
+                    <small class="aide">
+                        Exemple : Comptable, Développeur web, Assistant commercial...
+                    </small>
+
+                </div>
+
+
+                <!-- DESCRIPTION -->
+
+                <div class="champ champ-large">
+
+                    <label for="{{ form.description.id_for_label }}">
+                        Description du poste
+                        <span class="obligatoire">*</span>
+                    </label>
+
+                    {{ form.description }}
+
+                    {% if form.description.errors %}
+                        <ul class="erreurs">
+                            {% for error in form.description.errors %}
+                                <li>{{ error }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+
+                    <small class="aide">
+                        Présentez les missions, les responsabilités et les compétences recherchées.
+                    </small>
+
+                </div>
+
+
+                <!-- TYPE CONTRAT -->
+
+                <div class="champ">
+
+                    <label for="{{ form.type_contrat.id_for_label }}">
+                        Type de contrat
+                        <span class="obligatoire">*</span>
+                    </label>
+
+                    {{ form.type_contrat }}
+
+                    {% if form.type_contrat.errors %}
+                        <ul class="erreurs">
+                            {% for error in form.type_contrat.errors %}
+                                <li>{{ error }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+
+                </div>
+
+
+                <!-- LOCALISATION -->
+
+                <div class="champ">
+
+                    <label for="{{ form.localisation.id_for_label }}">
+                        Localisation
+                        <span class="obligatoire">*</span>
+                    </label>
+
+                    {{ form.localisation }}
+
+                    {% if form.localisation.errors %}
+                        <ul class="erreurs">
+                            {% for error in form.localisation.errors %}
+                                <li>{{ error }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+
+                    <small class="aide">
+                        Exemple : Dakar, Thiès, Touba...
+                    </small>
+
+                </div>
+
+
+                <!-- DATE LIMITE -->
+
+                <div class="champ champ-large">
+
+                    <label for="{{ form.date_limite.id_for_label }}">
+                        Date limite de candidature
+                        <span class="obligatoire">*</span>
+                    </label>
+
+                    {{ form.date_limite }}
+
+                    {% if form.date_limite.errors %}
+                        <ul class="erreurs">
+                            {% for error in form.date_limite.errors %}
+                                <li>{{ error }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+
+                    <small class="aide">
+                        Indiquez la dernière date à laquelle les candidats pourront postuler.
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <!-- BOUTON -->
+
+            <button type="submit" class="btn-publier">
+                🚀 Publier mon offre
+            </button>
+
+        </form>
+
+
+        <div class="conseil">
+
+            💡 <strong>Conseil :</strong>
+
+            Une annonce claire et détaillée permet d'attirer
+            des candidats qualifiés. Prenez le temps de bien
+            décrire les missions et les compétences recherchées.
+
+        </div>
+
+    </section>
+
+
+    <div class="retour-bas">
+
+        <a href="{% url 'liste_offres' %}">
+            ← Consulter toutes les offres
+        </a>
+
+    </div>
+
+</main>
+
+
+<footer>
+
+    <p>
+        © 2026 <span>KaayJoob</span> - Tous droits réservés.
+    </p>
+
+    <p style="margin-top:8px;">
+        Construisez votre avenir professionnel avec KaayJoob.
+    </p>
+
+</footer>
+
+</body>
+</html>

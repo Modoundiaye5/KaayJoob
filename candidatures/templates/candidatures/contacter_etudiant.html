@@ -1,0 +1,274 @@
+{% extends 'base.html' %}
+
+{% block title %}Contacter un étudiant | KaayJoob{% endblock %}
+
+{% block extra_css %}
+<style>
+    .contact-container {
+        max-width: 750px;
+        margin: 30px auto;
+        background: white;
+        padding: 35px;
+        border-radius: 15px;
+        box-shadow: 0 5px 25px rgba(16, 42, 67, 0.10);
+    }
+
+    .contact-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .contact-header h1 {
+        color: #102a43;
+        font-size: 28px;
+        margin-bottom: 10px;
+    }
+
+    .contact-header p {
+        color: #64748b;
+        line-height: 1.6;
+    }
+
+    .student-info {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        background: #f4f7fc;
+        padding: 18px;
+        border-radius: 12px;
+        margin-bottom: 25px;
+    }
+
+    .student-photo {
+        width: 75px;
+        height: 75px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid #ff9f43;
+    }
+
+    .student-placeholder {
+        width: 75px;
+        height: 75px;
+        border-radius: 50%;
+        background: #102a43;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 25px;
+        font-weight: bold;
+    }
+
+    .student-info h3 {
+        color: #102a43;
+        margin-bottom: 6px;
+    }
+
+    .student-info p {
+        color: #64748b;
+    }
+
+    .form-group {
+        margin-bottom: 22px;
+    }
+
+    .form-group label {
+        display: block;
+        color: #102a43;
+        font-weight: bold;
+        margin-bottom: 9px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+        width: 100%;
+        padding: 14px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        font-size: 15px;
+        font-family: Arial, sans-serif;
+        outline: none;
+        transition: 0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+        border-color: #1769aa;
+        box-shadow: 0 0 0 3px rgba(23, 105, 170, 0.12);
+    }
+
+    .form-group textarea {
+        min-height: 180px;
+        resize: vertical;
+    }
+
+    .buttons {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 25px;
+    }
+
+    .btn-send {
+        background: #ff9f43;
+        color: #102a43;
+        border: none;
+        padding: 14px 24px;
+        border-radius: 8px;
+        font-weight: bold;
+        font-size: 15px;
+        cursor: pointer;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+    .btn-send:hover {
+        background: #102a43;
+        color: white;
+    }
+
+    .btn-back {
+        background: #e2e8f0;
+        color: #102a43;
+        padding: 14px 24px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .btn-back:hover {
+        background: #cbd5e1;
+    }
+
+    .alert {
+        padding: 13px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+    }
+
+    .alert-success {
+        background: #dcfce7;
+        color: #166534;
+    }
+
+    .alert-error {
+        background: #fee2e2;
+        color: #991b1b;
+    }
+
+    @media(max-width: 600px) {
+        .contact-container {
+            padding: 22px 17px;
+        }
+
+        .contact-header h1 {
+            font-size: 23px;
+        }
+
+        .buttons {
+            flex-direction: column;
+        }
+
+        .buttons a,
+        .buttons button {
+            width: 100%;
+            text-align: center;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="contact-container">
+
+    <div class="contact-header">
+        <h1>Contacter un étudiant</h1>
+        <p>
+            Échangez directement avec un talent et présentez-lui
+            votre opportunité professionnelle.
+        </p>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert
+                {% if message.tags == 'success' %}
+                    alert-success
+                {% else %}
+                    alert-error
+                {% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="student-info">
+
+        {% if profil.photo %}
+            <img
+                src="{{ profil.photo.url }}"
+                alt="Photo de {{ profil.prenom }}"
+                class="student-photo"
+            >
+        {% else %}
+            <div class="student-placeholder">
+                {{ profil.prenom|first|upper }}
+            </div>
+        {% endif %}
+
+        <div>
+            <h3>{{ profil.prenom }} {{ profil.nom }}</h3>
+            <p>{{ profil.formation }}</p>
+            <p>{{ profil.niveau_etude }}</p>
+        </div>
+
+    </div>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label for="objet">Objet du message</label>
+            <input
+                type="text"
+                id="objet"
+                name="objet"
+                maxlength="200"
+                placeholder="Ex : Proposition d'opportunité professionnelle"
+                value="{{ request.POST.objet|default:'' }}"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="contenu">Votre message</label>
+            <textarea
+                id="contenu"
+                name="contenu"
+                placeholder="Présentez votre entreprise et expliquez votre proposition à l'étudiant..."
+                required
+            >{{ request.POST.contenu|default:'' }}</textarea>
+        </div>
+
+        <div class="buttons">
+
+            <button type="submit" class="btn-send">
+                Envoyer le message
+            </button>
+
+            <a
+                href="{% url 'detail_profil_etudiant' profil.id %}"
+                class="btn-back"
+            >
+                Retour au profil
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

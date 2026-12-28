@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Offres d'emploi | KaayJoob</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        :root {
+            --bleu: #102b46;
+            --bleu-clair: #1675c5;
+            --orange: #ff8c32;
+            --fond: #f4f7fb;
+            --gris: #718096;
+        }
+
+        body {
+            background: var(--fond);
+            color: #263445;
+            min-height: 100vh;
+        }
+
+        /* HEADER */
+
+        header {
+            background: linear-gradient(120deg, #102b46, #17466d);
+            padding: 19px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,.10);
+        }
+
+        .logo {
+            color: white;
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .logo span {
+            color: var(--orange);
+        }
+
+        .header-label {
+            color: white;
+            font-size: 13px;
+            opacity: .9;
+        }
+
+        /* CONTENU */
+
+        .container {
+            width: 92%;
+            max-width: 1150px;
+            margin: 40px auto;
+        }
+
+        .introduction {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .petit-titre {
+            color: var(--orange);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .introduction h1 {
+            color: var(--bleu);
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .introduction p {
+            color: var(--gris);
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        /* MESSAGES */
+
+        .message {
+            padding: 15px 18px;
+            margin-bottom: 20px;
+            border-radius: 9px;
+            background: #d4edda;
+            color: #155724;
+            border-left: 4px solid #198754;
+        }
+
+        /* STATISTIQUE */
+
+        .statistique {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 17px;
+            box-shadow: 0 4px 15px rgba(0,0,0,.04);
+            border: 1px solid #edf0f5;
+        }
+
+        .stat-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 12px;
+            background: #e5f1ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .stat-info p {
+            color: var(--gris);
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .stat-info h3 {
+            color: var(--bleu);
+            font-size: 24px;
+        }
+
+        /* RECHERCHE */
+
+        .recherche-section {
+            background: white;
+            padding: 23px;
+            border-radius: 13px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,.04);
+        }
+
+        .recherche-section h3 {
+            color: var(--bleu);
+            font-size: 17px;
+            margin-bottom: 17px;
+        }
+
+        .filtres {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 15px;
+        }
+
+        .champ-recherche,
+        .filtre-contrat {
+            width: 100%;
+            padding: 14px 15px;
+            border: 1px solid #dce3ec;
+            border-radius: 8px;
+            outline: none;
+            background: white;
+            font-size: 14px;
+            color: #263445;
+            transition: .3s;
+        }
+
+        .champ-recherche:focus,
+        .filtre-contrat:focus {
+            border-color: var(--bleu-clair);
+            box-shadow: 0 0 0 3px rgba(22,117,197,.10);
+        }
+
+        /* LISTE */
+
+        .liste-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .liste-header h2 {
+            color: var(--bleu);
+            font-size: 21px;
+        }
+
+        .nombre {
+            background: #e5f1ff;
+            color: var(--bleu-clair);
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        /* CARTES OFFRES */
+
+        .offres {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .offre {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            border: 1px solid #edf0f5;
+            box-shadow: 0 5px 20px rgba(0,0,0,.045);
+            transition: .3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .offre:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(0,0,0,.08);
+        }
+
+        .offre-haut {
+            display: flex;
+            align-items: flex-start;
+            gap: 13px;
+            margin-bottom: 20px;
+        }
+
+        .offre-icon {
+            width: 49px;
+            height: 49px;
+            min-width: 49px;
+            background: #eaf3fc;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+        }
+
+        .offre-titre {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .offre-titre h3 {
+            color: var(--bleu);
+            font-size: 19px;
+            margin-bottom: 7px;
+            overflow-wrap: anywhere;
+        }
+
+        .entreprise {
+            color: var(--gris);
+            font-size: 13px;
+        }
+
+        .badge-contrat {
+            display: inline-block;
+            background: #fff1e5;
+            color: #bd651c;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 17px;
+            align-self: flex-start;
+        }
+
+        /* INFORMATIONS */
+
+        .informations {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 13px;
+            margin-bottom: 18px;
+        }
+
+        .information {
+            background: #f8fafc;
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        .information small {
+            display: block;
+            color: var(--gris);
+            font-size: 11px;
+            margin-bottom: 6px;
+        }
+
+        .information strong {
+            color: var(--bleu);
+            font-size: 13px;
+            overflow-wrap: anywhere;
+        }
+
+        /* DESCRIPTION */
+
+        .description {
+            margin-bottom: 20px;
+        }
+
+        .description h4 {
+            color: var(--bleu);
+            font-size: 14px;
+            margin-bottom: 9px;
+        }
+
+        .description p {
+            color: #68778a;
+            font-size: 13px;
+            line-height: 1.8;
+            white-space: pre-line;
+            overflow-wrap: anywhere;
+
+            display: -webkit-box;
+            -webkit-line-clamp: 5;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* DATE */
+
+        .date-limite {
+            padding: 12px;
+            background: #fff8ed;
+            color: #a56618;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+        /* BOUTON */
+
+        .bouton {
+            display: block;
+            width: 100%;
+            background: var(--orange);
+            color: white;
+            padding: 13px 18px;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 800;
+            transition: .3s;
+            margin-top: auto;
+        }
+
+        .bouton:hover {
+            background: #ed741a;
+            transform: translateY(-2px);
+        }
+
+        .connexion-info {
+            background: #edf5fd;
+            color: #42617e;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 12px;
+            margin-top: auto;
+        }
+
+        /* AUCUN RESULTAT */
+
+        .vide {
+            background: white;
+            padding: 55px 20px;
+            text-align: center;
+            border-radius: 13px;
+            grid-column: 1 / -1;
+            box-shadow: 0 4px 15px rgba(0,0,0,.04);
+        }
+
+        .vide-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        .vide h3 {
+            color: var(--bleu);
+            margin-bottom: 10px;
+        }
+
+        .vide p {
+            color: var(--gris);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .aucun-resultat {
+            display: none;
+            background: white;
+            padding: 35px;
+            text-align: center;
+            border-radius: 12px;
+            color: var(--gris);
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: var(--bleu);
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 60px;
+            font-size: 13px;
+        }
+
+        footer span {
+            color: var(--orange);
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 800px) {
+            .offres {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 600px) {
+
+            header {
+                padding: 17px 5%;
+            }
+
+            .logo {
+                font-size: 22px;
+            }
+
+            .container {
+                width: 94%;
+                margin: 28px auto;
+            }
+
+            .introduction h1 {
+                font-size: 25px;
+            }
+
+            .filtres {
+                grid-template-columns: 1fr;
+            }
+
+            .offre {
+                padding: 20px;
+            }
+
+            .informations {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <div class="logo">
+        Kaay<span>Joob</span>
+    </div>
+
+    <div class="header-label">
+        Espace emploi et recrutement
+    </div>
+
+</header>
+
+
+<main class="container">
+
+    <!-- INTRODUCTION -->
+
+    <section class="introduction">
+
+        <div class="petit-titre">
+            Votre avenir professionnel
+        </div>
+
+        <h1>Offres d'emploi disponibles</h1>
+
+        <p>
+            Découvrez les opportunités professionnelles
+            et trouvez le poste qui correspond à vos compétences.
+        </p>
+
+    </section>
+
+
+    <!-- MESSAGES DJANGO -->
+
+    {% if messages %}
+
+        {% for message in messages %}
+
+            <div class="message">
+                {{ message }}
+            </div>
+
+        {% endfor %}
+
+    {% endif %}
+
+
+    {% if offres %}
+
+
+    <!-- STATISTIQUE -->
+
+    <section class="statistique">
+
+        <div class="stat-icon">
+            💼
+        </div>
+
+        <div class="stat-info">
+
+            <p>Offres d'emploi disponibles</p>
+
+            <h3>{{ offres|length }}</h3>
+
+        </div>
+
+    </section>
+
+
+    <!-- RECHERCHE -->
+
+    <section class="recherche-section">
+
+        <h3>🔎 Trouver une opportunité</h3>
+
+        <div class="filtres">
+
+            <input
+                type="search"
+                id="rechercheOffre"
+                class="champ-recherche"
+                placeholder="Rechercher un poste, une entreprise ou une ville..."
+            >
+
+            <select
+                id="filtreContrat"
+                class="filtre-contrat"
+            >
+
+                <option value="">Tous les contrats</option>
+
+            </select>
+
+        </div>
+
+    </section>
+
+
+    <!-- LISTE DES OFFRES -->
+
+    <div class="liste-header">
+
+        <h2>Les dernières opportunités</h2>
+
+        <span class="nombre" id="nombreOffres">
+            {{ offres|length }} offre(s)
+        </span>
+
+    </div>
+
+
+    <section class="offres" id="listeOffres">
+
+        {% for offre in offres %}
+
+            <article
+                class="offre"
+                data-contrat="{{ offre.get_type_contrat_display|default:''|lower }}"
+            >
+
+                <!-- TITRE -->
+
+                <div class="offre-haut">
+
+                    <div class="offre-icon">
+                        💼
+                    </div>
+
+                    <div class="offre-titre">
+
+                        <h3>
+                            {{ offre.titre }}
+                        </h3>
+
+                        <p class="entreprise">
+                            🏢 Entreprise :
+                            {{ offre.entreprise.username }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CONTRAT -->
+
+                <span class="badge-contrat">
+
+                    {{ offre.get_type_contrat_display }}
+
+                </span>
+
+
+                <!-- INFORMATIONS -->
+
+                <div class="informations">
+
+                    <div class="information">
+
+                        <small>📍 Localisation</small>
+
+                        <strong>
+                            {{ offre.localisation|default:"Non renseignée" }}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="information">
+
+                        <small>📅 Date limite</small>
+
+                        <strong>
+                            {{ offre.date_limite|date:"d/m/Y" }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DESCRIPTION -->
+
+                <div class="description">
+
+                    <h4>Description du poste</h4>
+
+                    <p>
+                        {{ offre.description }}
+                    </p>
+
+                </div>
+
+
+                <!-- DATE -->
+
+                <div class="date-limite">
+
+                    ⏰ Date limite de candidature :
+
+                    <strong>
+                        {{ offre.date_limite|date:"d/m/Y" }}
+                    </strong>
+
+                </div>
+
+
+                <!-- ACTION -->
+
+                {% if user.role == 'ETUDIANT' %}
+
+                    <a
+                        href="{% url 'postuler' offre.id %}"
+                        class="bouton"
+                    >
+                        Postuler à cette offre →
+                    </a>
+
+                {% elif not user.is_authenticated %}
+
+                    <div class="connexion-info">
+                        Connectez-vous en tant qu'étudiant pour postuler.
+                    </div>
+
+                {% endif %}
+
+            </article>
+
+        {% endfor %}
+
+    </section>
+
+
+    <!-- AUCUN RESULTAT DE RECHERCHE -->
+
+    <div class="aucun-resultat" id="aucunResultat">
+
+        <div class="vide-icon">🔎</div>
+
+        <h3>Aucune offre trouvée</h3>
+
+        <p>
+            Essayez un autre mot-clé ou un autre type de contrat.
+        </p>
+
+    </div>
+
+
+    {% else %}
+
+
+    <!-- AUCUNE OFFRE -->
+
+    <div class="vide">
+
+        <div class="vide-icon">
+            📭
+        </div>
+
+        <h3>Aucune offre d'emploi disponible</h3>
+
+        <p>
+            Il n'y a actuellement aucune offre publiée.
+
+            <br>
+
+            Revenez bientôt pour découvrir de nouvelles opportunités.
+        </p>
+
+    </div>
+
+
+    {% endif %}
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>
+        © 2026 <span>KaayJoob</span> - Tous droits réservés.
+    </p>
+
+    <p style="margin-top:8px;">
+        Construisez votre avenir professionnel avec KaayJoob.
+    </p>
+
+</footer>
+
+
+<!-- JAVASCRIPT : RECHERCHE ET FILTRES -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    const recherche = document.getElementById("rechercheOffre");
+
+    const filtre = document.getElementById("filtreContrat");
+
+    const cartes = document.querySelectorAll(".offre");
+
+    const nombreOffres = document.getElementById("nombreOffres");
+
+    const aucunResultat = document.getElementById("aucunResultat");
+
+
+    if (!recherche || !filtre) {
+        return;
+    }
+
+
+    // CREATION AUTOMATIQUE DES FILTRES
+
+    const contrats = new Set();
+
+    cartes.forEach(function(carte) {
+
+        const contrat = carte.dataset.contrat;
+
+        if (contrat) {
+            contrats.add(contrat);
+        }
+
+    });
+
+
+    contrats.forEach(function(contrat) {
+
+        const option = document.createElement("option");
+
+        option.value = contrat;
+
+        option.textContent =
+            contrat.charAt(0).toUpperCase() + contrat.slice(1);
+
+        filtre.appendChild(option);
+
+    });
+
+
+    // RECHERCHE ET FILTRAGE
+
+    function filtrerOffres() {
+
+        const mot = recherche.value.toLowerCase().trim();
+
+        const contratChoisi = filtre.value;
+
+        let nombre = 0;
+
+
+        cartes.forEach(function(carte) {
+
+            const contenu = carte.textContent.toLowerCase();
+
+            const contrat = carte.dataset.contrat;
+
+            const correspondRecherche =
+                contenu.includes(mot);
+
+            const correspondContrat =
+                contratChoisi === "" || contrat === contratChoisi;
+
+
+            if (correspondRecherche && correspondContrat) {
+
+                carte.style.display = "flex";
+
+                nombre++;
+
+            } else {
+
+                carte.style.display = "none";
+
+            }
+
+        });
+
+
+        nombreOffres.textContent =
+            nombre + " offre(s)";
+
+
+        aucunResultat.style.display =
+            nombre === 0 ? "block" : "none";
+
+    }
+
+
+    recherche.addEventListener("input", filtrerOffres);
+
+    filtre.addEventListener("change", filtrerOffres);
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+
+{% block title %}Mes messages | KaayJoob{% endblock %}
+
+{% block extra_css %}
+<style>
+    .messages-container {
+        max-width: 1000px;
+        margin: 40px auto;
+        padding: 20px;
+    }
+
+    .messages-header {
+        margin-bottom: 30px;
+    }
+
+    .messages-header h1 {
+        color: #102a43;
+        margin-bottom: 10px;
+    }
+
+    .message-card {
+        background: white;
+        border-radius: 12px;
+        padding: 22px;
+        margin-bottom: 18px;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+        border-left: 5px solid #1769aa;
+    }
+
+    .message-card h3 {
+        color: #102a43;
+        margin: 12px 0;
+    }
+
+    .message-entreprise {
+        color: #1769aa;
+        font-weight: bold;
+    }
+
+    .message-date {
+        color: #777;
+        font-size: 13px;
+        margin-top: 12px;
+    }
+
+    .message-contenu {
+        line-height: 1.7;
+        color: #444;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+
+    .message-statut {
+        display: inline-block;
+        background: #e5f7ed;
+        color: #16834a;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        margin-top: 10px;
+    }
+
+    .aucun-message {
+        text-align: center;
+        background: white;
+        padding: 40px 20px;
+        border-radius: 12px;
+        color: #777;
+    }
+
+    .btn-conversation {
+    display: inline-block;
+    background: #1769aa;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 7px;
+    text-decoration: none;
+    margin-top: 12px;
+}
+
+.btn-conversation:hover {
+    background: #102a43;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="messages-container">
+
+    <div class="messages-header">
+        <h1>✉ Mes messages</h1>
+        <p>Retrouvez ici les messages reçus des entreprises.</p>
+    </div>
+
+    {% for message in messages_recus %}
+
+    <a href="{% url 'conversation_message' message.id %}"
+   class="btn-conversation">
+    Voir la conversation
+</a>
+
+        <div class="message-card">
+
+            <div class="message-entreprise">
+                Entreprise : {{ message.entreprise.username }}
+            </div>
+
+            <h3>{{ message.objet }}</h3>
+
+            <div class="message-contenu">
+                {{ message.contenu }}
+            </div>
+
+            <div class="message-date">
+                Reçu le {{ message.date_envoi|date:"d/m/Y à H:i" }}
+            </div>
+
+            <span class="message-statut">
+                ✓ Déjà lu
+            </span>
+
+        </div>
+
+    {% empty %}
+
+        <div class="aucun-message">
+            <h3>Aucun message pour le moment</h3>
+            <p>Les messages envoyés par les entreprises apparaîtront ici.</p>
+        </div>
+
+    {% endfor %}
+
+</div>
+{% endblock %}

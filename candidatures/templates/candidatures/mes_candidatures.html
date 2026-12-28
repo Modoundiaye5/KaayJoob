@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mes candidatures | KaayJoob</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        :root {
+            --bleu: #102b46;
+            --bleu-clair: #1675c5;
+            --orange: #ff8c32;
+            --fond: #f4f7fb;
+            --gris: #718096;
+        }
+
+        body {
+            background: var(--fond);
+            color: #263445;
+            min-height: 100vh;
+        }
+
+        /* HEADER */
+
+        header {
+            background: linear-gradient(120deg, #102b46, #17466d);
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,.10);
+        }
+
+        .logo {
+            color: white;
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .logo span {
+            color: var(--orange);
+        }
+
+        .btn-accueil {
+            background: var(--orange);
+            color: white;
+            text-decoration: none;
+            padding: 11px 19px;
+            border-radius: 8px;
+            font-weight: 700;
+            transition: .3s;
+        }
+
+        .btn-accueil:hover {
+            background: #ed741a;
+            transform: translateY(-2px);
+        }
+
+        /* CONTENU */
+
+        .container {
+            width: 92%;
+            max-width: 1150px;
+            margin: 40px auto;
+        }
+
+        .introduction {
+            margin-bottom: 30px;
+        }
+
+        .petit-titre {
+            color: var(--orange);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .introduction h2 {
+            color: var(--bleu);
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .introduction p {
+            color: var(--gris);
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        /* STATISTIQUES */
+
+        .statistiques {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 17px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            border: 1px solid #edf0f5;
+            box-shadow: 0 4px 15px rgba(0,0,0,.04);
+        }
+
+        .stat-icon {
+            width: 47px;
+            height: 47px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 11px;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        .bleu {
+            background: #e5f1ff;
+        }
+
+        .vert {
+            background: #e0f5e9;
+        }
+
+        .rouge {
+            background: #fde5e7;
+        }
+
+        .jaune {
+            background: #fff3d9;
+        }
+
+        .stat-info p {
+            color: var(--gris);
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .stat-info h3 {
+            color: var(--bleu);
+            font-size: 23px;
+        }
+
+        /* RECHERCHE */
+
+        .recherche {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 27px;
+            box-shadow: 0 4px 15px rgba(0,0,0,.04);
+        }
+
+        .filtres {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 14px;
+        }
+
+        .filtres input,
+        .filtres select {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #dce3ec;
+            border-radius: 8px;
+            background: white;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .filtres input:focus,
+        .filtres select:focus {
+            border-color: var(--bleu-clair);
+            box-shadow: 0 0 0 3px rgba(22,117,197,.10);
+        }
+
+        /* LISTE */
+
+        .liste-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .liste-header h3 {
+            color: var(--bleu);
+            font-size: 20px;
+        }
+
+        .nombre {
+            background: #e5f1ff;
+            color: var(--bleu-clair);
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        /* CARTES */
+
+        .candidature {
+            background: white;
+            padding: 26px;
+            margin-bottom: 20px;
+            border-radius: 14px;
+            border: 1px solid #edf0f5;
+            box-shadow: 0 5px 20px rgba(0,0,0,.045);
+            transition: .3s;
+        }
+
+        .candidature:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,.08);
+        }
+
+        .carte-haut {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 15px;
+            flex-wrap: wrap;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #edf0f5;
+        }
+
+        .poste {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .poste-icon {
+            width: 50px;
+            height: 50px;
+            background: #eaf3fc;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+        }
+
+        .poste h3 {
+            color: var(--bleu);
+            font-size: 20px;
+            margin-bottom: 6px;
+        }
+
+        .poste p {
+            color: var(--gris);
+            font-size: 13px;
+        }
+
+        /* STATUTS */
+
+        .statut {
+            display: inline-flex;
+            align-items: center;
+            padding: 9px 14px;
+            border-radius: 25px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .attente {
+            background: #fff3d9;
+            color: #996300;
+        }
+
+        .acceptee {
+            background: #dff5e8;
+            color: #187747;
+        }
+
+        .refusee {
+            background: #fde5e7;
+            color: #bd2938;
+        }
+
+        /* INFORMATIONS */
+
+        .infos {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 15px;
+            background: #f8fafc;
+            border-radius: 9px;
+        }
+
+        .info-icon {
+            font-size: 19px;
+        }
+
+        .info-item small {
+            display: block;
+            color: var(--gris);
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .info-item strong {
+            color: var(--bleu);
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .date-candidature {
+            margin-top: 18px;
+            padding-top: 16px;
+            border-top: 1px solid #edf0f5;
+            color: var(--gris);
+            font-size: 13px;
+        }
+
+        /* AUCUN RESULTAT */
+
+        .aucun-resultat {
+            display: none;
+            background: white;
+            text-align: center;
+            padding: 35px;
+            border-radius: 12px;
+            color: var(--gris);
+        }
+
+        /* VIDE */
+
+        .vide {
+            background: white;
+            padding: 55px 20px;
+            text-align: center;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,.04);
+        }
+
+        .vide-icon {
+            font-size: 55px;
+            margin-bottom: 18px;
+        }
+
+        .vide h3 {
+            color: var(--bleu);
+            margin-bottom: 10px;
+        }
+
+        .vide p {
+            color: var(--gris);
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        .bouton {
+            display: inline-block;
+            margin-top: 22px;
+            padding: 13px 22px;
+            background: var(--orange);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 800;
+            transition: .3s;
+        }
+
+        .bouton:hover {
+            background: #ed741a;
+            transform: translateY(-2px);
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: var(--bleu);
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 55px;
+            font-size: 13px;
+        }
+
+        footer span {
+            color: var(--orange);
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 850px) {
+            .statistiques {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 600px) {
+
+            header {
+                padding: 17px 5%;
+            }
+
+            .logo {
+                font-size: 21px;
+            }
+
+            .container {
+                width: 94%;
+                margin: 28px auto;
+            }
+
+            .introduction h2 {
+                font-size: 25px;
+            }
+
+            .statistiques {
+                gap: 10px;
+            }
+
+            .stat-card {
+                padding: 14px 10px;
+                gap: 8px;
+            }
+
+            .stat-icon {
+                width: 38px;
+                height: 38px;
+                font-size: 18px;
+            }
+
+            .stat-info h3 {
+                font-size: 20px;
+            }
+
+            .stat-info p {
+                font-size: 11px;
+            }
+
+            .filtres {
+                grid-template-columns: 1fr;
+            }
+
+            .candidature {
+                padding: 20px;
+            }
+
+            .infos {
+                grid-template-columns: 1fr;
+            }
+
+            .carte-haut {
+                flex-direction: column;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        Kaay<span>Joob</span>
+    </div>
+
+    <a href="{% url 'accueil' %}" class="btn-accueil">
+        ← Accueil
+    </a>
+
+</header>
+
+
+<main class="container">
+
+    <!-- INTRODUCTION -->
+
+    <section class="introduction">
+
+        <div class="petit-titre">
+            Espace étudiant
+        </div>
+
+        <h2>Mes candidatures</h2>
+
+        <p>
+            Retrouvez toutes vos candidatures et suivez
+            leur évolution en temps réel.
+        </p>
+
+    </section>
+
+
+    {% if candidatures %}
+
+
+    <!-- STATISTIQUES -->
+
+    <section class="statistiques">
+
+        <div class="stat-card">
+
+            <div class="stat-icon bleu">📋</div>
+
+            <div class="stat-info">
+                <p>Total candidatures</p>
+                <h3 id="total">0</h3>
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon vert">✓</div>
+
+            <div class="stat-info">
+                <p>Acceptées</p>
+                <h3 id="acceptees">0</h3>
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon jaune">⏳</div>
+
+            <div class="stat-info">
+                <p>En attente</p>
+                <h3 id="attente">0</h3>
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon rouge">✕</div>
+
+            <div class="stat-info">
+                <p>Refusées</p>
+                <h3 id="refusees">0</h3>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- RECHERCHE -->
+
+    <section class="recherche">
+
+        <div class="filtres">
+
+            <input
+                type="search"
+                id="rechercheCandidature"
+                placeholder="🔎 Rechercher un poste ou une entreprise..."
+            >
+
+            <select id="filtreStatut">
+
+                <option value="">Tous les statuts</option>
+
+                <option value="ACCEPTEE">Acceptées</option>
+
+                <option value="EN_ATTENTE">En attente</option>
+
+                <option value="REFUSEE">Refusées</option>
+
+            </select>
+
+        </div>
+
+    </section>
+
+
+    <!-- LISTE -->
+
+    <div class="liste-header">
+
+        <h3>Historique de mes candidatures</h3>
+
+        <span class="nombre" id="nombreVisible">
+            {{ candidatures|length }} candidature(s)
+        </span>
+
+    </div>
+
+
+    <section id="listeCandidatures">
+
+        {% for candidature in candidatures %}
+
+            <article
+                class="candidature"
+                data-statut="{{ candidature.statut }}"
+            >
+
+                <div class="carte-haut">
+
+                    <div class="poste">
+
+                        <div class="poste-icon">💼</div>
+
+                        <div>
+
+                            <h3>
+                                {{ candidature.offre.titre }}
+                            </h3>
+
+                            <p>
+                                🏢 {{ candidature.offre.entreprise.username }}
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    {% if candidature.statut == 'ACCEPTEE' %}
+
+                        <span class="statut acceptee">
+                            ✓ Candidature acceptée
+                        </span>
+
+                    {% elif candidature.statut == 'REFUSEE' %}
+
+                        <span class="statut refusee">
+                            ✕ Candidature refusée
+                        </span>
+
+                    {% else %}
+
+                        <span class="statut attente">
+                            ⏳ En attente de réponse
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+
+                <div class="infos">
+
+                    <div class="info-item">
+
+                        <span class="info-icon">🏢</span>
+
+                        <div>
+
+                            <small>Entreprise</small>
+
+                            <strong>
+                                {{ candidature.offre.entreprise.username }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                        <span class="info-icon">📍</span>
+
+                        <div>
+
+                            <small>Localisation</small>
+
+                            <strong>
+                                {{ candidature.offre.localisation|default:"Non renseignée" }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                        <span class="info-icon">📄</span>
+
+                        <div>
+
+                            <small>Type de contrat</small>
+
+                            <strong>
+                                {{ candidature.offre.get_type_contrat_display }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                        <span class="info-icon">📅</span>
+
+                        <div>
+
+                            <small>Date de candidature</small>
+
+                            <strong>
+                                {{ candidature.date_candidature|date:"d/m/Y à H:i" }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="date-candidature">
+
+                    Candidature envoyée le
+                    {{ candidature.date_candidature|date:"d/m/Y à H:i" }}
+
+                </div>
+
+            </article>
+
+        {% endfor %}
+
+    </section>
+
+
+    <div class="aucun-resultat" id="aucunResultat">
+
+        <div class="vide-icon">🔎</div>
+
+        <h3>Aucune candidature trouvée</h3>
+
+        <p>Essayez un autre mot-clé ou un autre statut.</p>
+
+    </div>
+
+
+    {% else %}
+
+
+    <!-- AUCUNE CANDIDATURE -->
+
+    <div class="vide">
+
+        <div class="vide-icon">📭</div>
+
+        <h3>Vous n'avez pas encore postulé.</h3>
+
+        <p>
+            Consultez les offres disponibles et envoyez
+            votre première candidature.
+        </p>
+
+        <a href="{% url 'liste_offres' %}" class="bouton">
+            Découvrir les offres →
+        </a>
+
+    </div>
+
+
+    {% endif %}
+
+</main>
+
+
+<footer>
+
+    <p>
+        © 2026 <span>KaayJoob</span> - Tous droits réservés.
+    </p>
+
+    <p style="margin-top:8px;">
+        Construisez votre avenir professionnel avec KaayJoob.
+    </p>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    const cartes = document.querySelectorAll(".candidature");
+
+    const recherche = document.getElementById("rechercheCandidature");
+
+    const filtre = document.getElementById("filtreStatut");
+
+    const total = document.getElementById("total");
+
+    const acceptees = document.getElementById("acceptees");
+
+    const attente = document.getElementById("attente");
+
+    const refusees = document.getElementById("refusees");
+
+    const nombreVisible = document.getElementById("nombreVisible");
+
+    const aucunResultat = document.getElementById("aucunResultat");
+
+
+    // CALCUL DES STATISTIQUES
+
+    let nbAcceptees = 0;
+    let nbAttente = 0;
+    let nbRefusees = 0;
+
+    cartes.forEach(function(carte) {
+
+        const statut = carte.dataset.statut;
+
+        if (statut === "ACCEPTEE") {
+            nbAcceptees++;
+        }
+
+        else if (statut === "REFUSEE") {
+            nbRefusees++;
+        }
+
+        else {
+            nbAttente++;
+        }
+
+    });
+
+
+    total.textContent = cartes.length;
+
+    acceptees.textContent = nbAcceptees;
+
+    attente.textContent = nbAttente;
+
+    refusees.textContent = nbRefusees;
+
+
+    // RECHERCHE ET FILTRE
+
+    function filtrer() {
+
+        const mot = recherche.value.toLowerCase().trim();
+
+        const statutChoisi = filtre.value;
+
+        let resultat = 0;
+
+
+        cartes.forEach(function(carte) {
+
+            const contenu = carte.textContent.toLowerCase();
+
+            const statut = carte.dataset.statut;
+
+            const correspondRecherche = contenu.includes(mot);
+
+            const correspondStatut =
+                statutChoisi === "" || statut === statutChoisi;
+
+
+            if (correspondRecherche && correspondStatut) {
+
+                carte.style.display = "";
+
+                resultat++;
+
+            } else {
+
+                carte.style.display = "none";
+
+            }
+
+        });
+
+
+        nombreVisible.textContent =
+            resultat + " candidature(s)";
+
+
+        aucunResultat.style.display =
+            resultat === 0 ? "block" : "none";
+
+    }
+
+
+    if (recherche && filtre) {
+
+        recherche.addEventListener("input", filtrer);
+
+        filtre.addEventListener("change", filtrer);
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
